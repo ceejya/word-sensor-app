@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensor Filter App</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #17202a;
+            background: linear-gradient(135deg, #f6fbff 0%, #e8f3ee 48%, #fff7ea 100%);
+        }
+
+        main {
+            width: min(920px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 56px 0;
+        }
+
+        .hero {
+            display: grid;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .hero-header {
+            padding: 8px 0;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            line-height: 1;
+            letter-spacing: 0;
+            color: #0f2f3d;
+        }
+
+        .subtitle {
+            max-width: 620px;
+            margin: 0;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #4e5d63;
+        }
+
+        .app-panel {
+            display: grid;
+            gap: 20px;
+            padding: 24px;
+            border: 1px solid rgba(15, 47, 61, 0.12);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.82);
+            box-shadow: 0 24px 60px rgba(15, 47, 61, 0.12);
+        }
+
+        .input-group {
+            display: grid;
+            gap: 10px;
+        }
+
+        label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #31515f;
+        }
+
+        input {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 14px;
+            border: 1px solid #b9cbd1;
+            border-radius: 8px;
+            font-size: 1rem;
+            color: #17202a;
+            background: #ffffff;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus {
+            border-color: #1f8a70;
+            box-shadow: 0 0 0 4px rgba(31, 138, 112, 0.14);
+        }
+
+        button {
+            width: fit-content;
+            min-height: 44px;
+            padding: 0 18px;
+            border: 0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: #1f8a70;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background: #176955;
+            transform: translateY(-1px);
+        }
+
+        #pargtxt {
+            min-height: 24px;
+            margin: 0;
+            color: #31515f;
+            font-weight: 700;
+        }
+
+        @media (max-width: 640px) {
+            main {
+                width: min(100% - 24px, 920px);
+                padding: 32px 0;
+            }
+
+            .app-panel {
+                padding: 18px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <section class="hero">
+            <div class="hero-header">
+                <h1>Sensor Filter App</h1>
+                <p class="subtitle">Type your text, run the filter, and keep the result easy to read.</p>
+            </div>
+
+            <div class="app-panel">
+                <div class="input-group">
+                    <label for="input003">Input 1</label>
+                    <input type="text" id='input003' placeholder="Enter text to filter">
+                    <button onclick='sensorDriven()'>Filter text</button>
+                    <p id="pargtxt"></p>
+                </div>
+
+                <div class="input-group">
+                    <label for="parag">Filtered result</label>
+                    <input type="text" id='parag' placeholder="Filtered result appears here">
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
+
+<script>
+    // let inputWord = document.getElementById('input01');
+    // let paragraghText = document.getElementById('pargtxt')
+
+    // function sensorWord() {
+    //     let inputText = inputWord.value
+    //     paragraghText.innerHTML =  ` hi  ${inputText} `
+
+
+
+    // }
+
+    let inputWord1 = document.getElementById('input003')
+    let parag1 = document.getElementById('parag')
+
+    let badWords = ['idiot', 'fool', 'dumb', 'foolish']
+
+
+    function sensorDriven() {
+        let inputElement = inputWord1.value
+            .replaceAll(badWords[0], '*****') 
+            .replaceAll(badWords[1], '*****')
+            .replaceAll(badWords[2], '*****')
+            .replaceAll(badWords[3], '*****')
+            .replaceAll(badWords[4], '*****') 
+
+            parag1.value = inputElement
+        
+
+
+
+
+
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
